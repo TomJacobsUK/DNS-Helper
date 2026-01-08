@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS Configuration Helper - Elastic Email</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>DNS Configuration Helper</h1>
+
+    <div class="info-box">
+      <h3>⚠️ Important Notice</h3>
+      <p>This tool provides DNS configuration recommendations for Web hosting and Elastic Email configuration. Validation results may not be exact and should be used as a guide.</p>
+    </div>
+
+    <div id="overallStatus" class="overall-status">
+      <h2 id="overallStatusTitle">Overall Status</h2>
+      <div class="status-summary" id="statusSummary"></div>
+    </div>
+
+    <div class="input-section" id="inputSection">
+      <div class="input-header">
+        <h3>DNS Configuration</h3>
+        <button class="toggle-btn" id="toggleInputs" onclick="toggleInputSection()">Edit Configuration</button>
+      </div>
+      <div class="current-config" id="currentConfig">
+        <span id="displaySubdomain"></span>
+        <span id="displayDomain"></span>
+        <span id="displayIP"></span>
+      </div>
+      <div class="form-group" id="inputFields">
+        <div class="subdomain-inputs" id="subdomainInputs">
+          <div class="subdomain-row">
+            <input type="text" class="subdomain-input" placeholder="Subdomain (e.g., www)" value="www">
+            <button class="remove-btn" onclick="removeSubdomain(this)">×</button>
+          </div>
+        </div>
+        <input type="text" id="domainInput" placeholder="Enter your domain (e.g., example.com)">
+        <input type="text" id="ipInput" placeholder="Expected IP address (optional)">
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button onclick="addSubdomain()" class="add-subdomain-btn">+ Add Subdomain</button>
+        <button onclick="checkDNS()" id="checkBtn">Check DNS Records</button>
+      </div>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">
+      <span class="spinner"></span>
+      <p style="margin-top: 10px;">Checking DNS records...</p>
+    </div>
+
+    <div id="error" class="error" style="display: none;"></div>
+
+    <div id="results" class="results"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
